@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - ENSAM Lost Objects</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3><i class="bi bi-person-plus me-2"></i>Create Account</h3>
+                </div>
+                <div class="card-body p-4">
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <form th:action="@{/signup}" th:object="${student}" method="post">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">
+                                <i class="bi bi-person me-1"></i>Full Name
+                            </label>
+                            <input type="text" class="form-control" id="fullName" th:field="*{fullName}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                <i class="bi bi-envelope me-1"></i>Email
+                            </label>
+                            <input type="email" class="form-control" id="email" th:field="*{email}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phoneNumber" class="form-label">
+                                <i class="bi bi-telephone me-1"></i>Phone Number
+                            </label>
+                            <input type="tel" class="form-control" id="phoneNumber" th:field="*{phoneNumber}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="academicYear" class="form-label">
+                                <i class="bi bi-mortarboard me-1"></i>Academic Year
+                            </label>
+                            <select class="form-select" id="academicYear" th:field="*{academicYear}" required>
+                                <option value="">Select Year</option>
+                                <option value="API1">API1 - Preparatory Year 1</option>
+                                <option value="API2">API2 - Preparatory Year 2</option>
+                                <option value="CI1">CI1 - Engineering Cycle Year 1</option>
+                                <option value="CI2">CI2 - Engineering Cycle Year 2</option>
+                                <option value="CI3">CI3 - Engineering Cycle Year 3</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="majorField" style="display: none;">
+                            <label for="major" class="form-label">
+                                <i class="bi bi-bookmark me-1"></i>Major (Specialization)
+                            </label>
+                            <select class="form-select" id="major" th:field="*{major}">
+                                <option value="">Select Major</option>
+                                <option value="IAGI">IAGI - Intelligence Artificielle et Génie Informatique</option>
+                                <option value="GSI">GSI - Génie des Systèmes Industriels</option>
+                                <option value="MSEI">MSEI - Management des Systèmes Électriques Intelligents</option>
+                                <option value="GSMI">GSMI - Génie des Systèmes Mécaniques Industriels</option>
+                                <option value="GMAA">GMAA - Génie Mécatronique pour l’Automobile et l’Aéronautique</option>
+                                <option value="GEM">GEM - Génie Électromécanique</option>
+                                <option value="CSC">CSC - Cybersécurité et Cloud Computing</option>
+                            </select>
+                            <div class="form-text">Required for CI students only</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                <i class="bi bi-lock me-1"></i>Password
+                            </label>
+                            <input type="password" class="form-control" id="password" th:field="*{password}" required>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-person-plus me-1"></i>Sign Up
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a th:href="@{/login}">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Show/hide major field based on academic year
+    document.getElementById('academicYear').addEventListener('change', function() {
+        const majorField = document.getElementById('majorField');
+        const majorSelect = document.getElementById('major');
+
+        if (this.value.startsWith('CI')) {
+            majorField.style.display = 'block';
+            majorSelect.required = true;
+        } else {
+            majorField.style.display = 'none';
+            majorSelect.required = false;
+            majorSelect.value = '';
+        }
+    });
+</script>
+</body>
+</html>
